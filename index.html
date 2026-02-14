@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>Frecuencia Especial</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="shortcut icon" href="rayo2.png">
+        <style>
+body{
+    background: radial-gradient(circle at center, #0a0f1f, black);
+    color: #00f7ff;
+    font-family: "Courier New", monospace;
+    text-align: center;
+    padding-top: 80px;
+    overflow: hidden;
+}
+
+h1{
+    font-weight: normal;
+    text-shadow: 0 0 15px #00f7ff;
+}
+
+#console{
+    margin-top: 40px;
+    font-size: 18px;
+    min-height: 120px;
+    white-space: pre-line;
+}
+
+button{
+    background: transparent;
+    border: 1px solid #00f7ff;
+    color: #00f7ff;
+    padding: 10px 25px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 30px;
+    transition: 0.3s;
+}
+
+button:hover{
+    background: #00f7ff;
+    color: black;
+    box-shadow: 0 0 20px #00f7ff;
+}
+
+#final{
+    margin-top: 40px;
+    font-size: 20px;
+    display: none;
+    text-shadow: 0 0 10px #00f7ff;
+    white-space: pre-line;
+}
+
+.rayo{
+    position:absolute;
+    width:2px;
+    height:100vh;
+    background:#00f7ff;
+    opacity:0.1;
+    animation:flash 0.2s infinite alternate;
+}
+
+@keyframes flash{
+    from{opacity:0.1;}
+    to{opacity:0.4;}
+}
+</style>
+    </head>
+    <body>
+        <h1>Laboratorio de Frecuencias ⚡</h1>
+        
+        <div id="console"></div>
+        
+        <button onclick="iniciar()">Iniciar Experimento</button>
+        
+        <div id="final"></div>
+       <script>
+let lineas = [
+"Inicializando generador de energía...",
+"Calculando frecuencia emocional...",
+"Analizando vibración de su voz...",
+"Detectando impacto cardíaco...",
+"Conexión establecida...",
+"",
+"Resultado final:"
+];
+
+function escribirTexto(texto, elemento, velocidad, callback){
+    let i = 0;
+    function escribir(){
+        if(i < texto.length){
+            elemento.innerHTML += texto.charAt(i);
+            i++;
+            setTimeout(escribir, velocidad);
+        }else{
+            if(callback) callback();
+        }
+    }
+    escribir();
+}
+
+function iniciar(){
+    document.querySelector("button").style.display = "none";
+    let consola = document.getElementById("console");
+    let index = 0;
+
+    function siguienteLinea(){
+        if(index < lineas.length){
+            escribirTexto(lineas[index] + "\n", consola, 40, function(){
+                index++;
+                setTimeout(siguienteLinea, 500);
+            });
+        }else{
+            mostrarFinal();
+        }
+    }
+
+    siguienteLinea();
+}
+
+function mostrarFinal(){
+    let final = document.getElementById("final");
+    final.style.display = "block";
+    escribirTexto(
+        "Así como Nikola Tesla creía que todo es energía, frecuencia y vibración..." +
+        "mi energía cambia cuando tú apareces." +
+        "Mi frecuencia se altera cuando escucho tu voz." +
+        "Y mi vibración… se vuelve más intensa cuando pienso en ti." +
+        "Feliz 14 de febrero ⚡💙",
+        final,
+        35
+    );
+}
+</script>
+
+    </body>
+</html>
